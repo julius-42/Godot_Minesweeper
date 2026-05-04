@@ -1,0 +1,138 @@
+[gd_scene load_steps=5 format=3 uid="uid://b2h0dcqe4ty7w"]
+
+[ext_resource type="Script" uid="uid://qe5vmnpnod2e" path="res://menu.gd" id="1_5yleq"]
+[ext_resource type="FontFile" uid="uid://cxv6u55jgikq3" path="res://SpaceMono-Bold.ttf" id="1_uubjt"]
+[ext_resource type="ButtonGroup" uid="uid://ww1aukbtwpmn" path="res://difficulty_group.tres" id="3_ylpcl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5yleq"]
+bg_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5yleq")
+dif_group = ExtResource("3_ylpcl")
+
+[node name="bg" type="ColorRect" parent="."]
+z_index = -1
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 700.0
+color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+
+[node name="title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -143.0
+offset_top = 13.0
+offset_right = 143.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 52
+text = "Minesewer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="difficulty_label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -159.0
+offset_top = 219.0
+offset_right = 159.0
+offset_bottom = 297.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 42
+text = "Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="difficulty_box" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -37.0
+offset_right = 228.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 33
+alignment = 1
+
+[node name="noob_btn" type="Button" parent="difficulty_box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_5yleq")
+toggle_mode = true
+button_group = ExtResource("3_ylpcl")
+text = "Noob"
+
+[node name="pro_btn" type="Button" parent="difficulty_box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_5yleq")
+toggle_mode = true
+button_group = ExtResource("3_ylpcl")
+text = "Pro"
+
+[node name="hacker_btn" type="Button" parent="difficulty_box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_5yleq")
+toggle_mode = true
+button_group = ExtResource("3_ylpcl")
+text = "Hacker"
+
+[node name="bottom_box" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -138.0
+offset_right = 228.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="start_btn" type="Button" parent="bottom_box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_5yleq")
+text = "Start"
+
+[node name="quit_btn" type="Button" parent="bottom_box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_5yleq")
+text = "Quit"
+
+[connection signal="pressed" from="bottom_box/start_btn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="bottom_box/quit_btn" to="." method="_on_quit_btn_pressed"]
